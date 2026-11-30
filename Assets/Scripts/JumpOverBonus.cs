@@ -25,7 +25,7 @@ public class JumpOverBonus : MonoBehaviour
 
         // El jugador acaba de pasar por encima (de izquierda a derecha) y está en el aire
         bool passedOver = lastPlayerX < myX && playerX >= myX;
-        if (passedOver && !player.IsGrounded && !player.IsInvulnerable)
+        if (passedOver && !player.IsGrounded)
         {
             given = true;
             GameSession.AddPoints(points);

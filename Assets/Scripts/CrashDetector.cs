@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Detecta cuándo se choca el jugador (aterriza de cabeza o cae a un agujero).
-// Chocar quita una vida, los puntos vuelven a 0 y el jugador reaparece un poco antes.
+// Detecta cuándo se choca el jugador: aterriza de cabeza, cae a un agujero,
+// o choca con una roca (Obstacle) o una bola de nieve (Enemy).
+// Chocar quita una vida, los puntos vuelven a 0 y el jugador vuelve al principio del nivel
+// (los copos, la estrella y el turbo que ya usó no vuelven a salir).
 // Sin vidas: fin del juego (game over).
-// (Las rocas y las bolas de nieve no quitan vidas: solo hacen tropezar.)
 [RequireComponent(typeof(AudioSource))]
 public class CrashDetector : MonoBehaviour
 {
@@ -18,13 +19,11 @@ public class CrashDetector : MonoBehaviour
     public bool HasCrashed { get; private set; }
 
     AudioSource audioSource;
-    PlayerController player;
     bool gameOver;
 
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
-        player = GetComponent<PlayerController>();
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -39,8 +38,6 @@ public class CrashDetector : MonoBehaviour
     {
         // Solo una vez
         if (HasCrashed) return;
-        // Acaba de reaparecer: no se puede chocar
-        if (player != null && player.IsInvulnerable) return;
         HasCrashed = true;
 
         if (crashParticles != null) crashParticles.Play();
@@ -94,9 +91,7 @@ public class CrashDetector : MonoBehaviour
             return;
         }
 
-        // Le quedan vidas: sigue desde un poco antes del choque (no hace falta empezar el nivel)
-        if (crashParticles != null) crashParticles.Stop();
-        if (player != null) player.Respawn();
-        HasCrashed = false;
+        // Le quedan vidas: vuelve al principio del nivel
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

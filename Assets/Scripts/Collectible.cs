@@ -44,8 +44,6 @@ public class Collectible : MonoBehaviour
         if (collectSound != null)
             AudioSource.PlayClipAtPoint(collectSound, Camera.main.transform.position);
 
-        // Accesibilidad: la voz dice lo que se ha cogido
-        Narrator.Say("copo");
         // Destello dorado
         SnowSpray.Burst(transform.position, 18, 0.7f, new Color(1f, 0.92f, 0.45f));
 

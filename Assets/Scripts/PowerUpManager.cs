@@ -36,6 +36,8 @@ public class PowerUpManager : MonoBehaviour
         if (player == null) return;
 
         used = true;
+        // Así no vuelve a salir si el jugador se choca y repite el nivel
+        GameSession.MarkCollected(name);
         GetComponent<Collider2D>().enabled = false;
         icon.gameObject.SetActive(false);
 

@@ -1,8 +1,8 @@
 using UnityEngine;
 
 // Bola de nieve enemiga. Cuando el jugador se acerca, rueda hacia él por el suelo,
-// crece mientras rueda y suelta nieve por detrás. Si toca al jugador, el jugador tropieza
-// (no pierde vida) y la bola se rompe en nieve.
+// crece mientras rueda y suelta nieve por detrás. Si toca al jugador, el jugador se choca
+// (pierde una vida) y la bola se rompe en nieve.
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
 public class Enemy : MonoBehaviour
@@ -90,10 +90,12 @@ public class Enemy : MonoBehaviour
     {
         if (collision.rigidbody == null) return;
 
-        PlayerController playerController = collision.rigidbody.GetComponent<PlayerController>();
-        if (playerController == null || playerController.IsInvulnerable) return;
+        CrashDetector crashDetector = collision.rigidbody.GetComponent<CrashDetector>();
+        if (crashDetector == null) return;
 
-        playerController.Stumble();
+        crashDetector.Crash();
+
+        // La bola se rompe en nieve
         SnowSpray.Burst(transform.position, 60, 2f, Color.white);
         Destroy(gameObject);
     }

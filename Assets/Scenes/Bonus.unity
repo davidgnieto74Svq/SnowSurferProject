@@ -9654,17 +9654,14 @@ MonoBehaviour:
   baseSpeed: 15
   boostMultiplier: 30
   jumpForce: 8
-  spinTorque: 2
-  maxSpinSpeed: 500
+  spinTorque: 3
+  maxSpinSpeed: 650
   pointsPerFlip: 100
   degreesPerFlip: 340
-  landingHelpDistance: 3.5
-  landingHelpSpeed: 400
+  landingHelpDistance: 2.5
+  landingHelpSpeed: 300
   jumpBufferTime: 0.2
   coyoteTime: 0.15
-  stumbleSlowdown: 0.4
-  respawnSecondsBack: 1.5
-  invulnerableTime: 2
   scoreManager: {fileID: 1941125644}
   pauseMenuPanel: {fileID: 1215355362}
   jumpSound: {fileID: 8300000, guid: d875b2507a0bd91448f9291e569a2140, type: 3}

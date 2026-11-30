@@ -1,13 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Controla al jugador: girar en el aire, ir más rápido (tecla W o turbo), saltar, pausa
-// y dar puntos por cada vuelta completa en el aire.
-// También tiene ayudas para niños pequeños: se endereza solo antes de aterrizar,
-// el salto perdona si pulsas un poco antes o después, tropezar en vez de chocar,
-// y reaparecer un poco antes del sitio donde se chocó.
+// Controla al jugador: girar en el aire, ir más rápido (tecla W o turbo), saltar y pausa.
+// Da puntos por cada vuelta completa en el aire, y más si se encadenan en el mismo salto
+// (vuelta +100, doble vuelta +200, triple vuelta +300...).
+// Ayudas para niños pequeños: si no se pulsa girar, se endereza solo antes de aterrizar,
+// y el salto perdona si se pulsa un poco antes o un poco después.
 public class PlayerController : MonoBehaviour
 {
     [Header("Velocidad")]
@@ -18,37 +16,31 @@ public class PlayerController : MonoBehaviour
 
     [Header("Salto y giro")]
     [SerializeField] private float jumpForce = 8f;
-    [SerializeField] private float spinTorque = 2f;
+    [SerializeField] private float spinTorque = 3f;
     // Velocidad máxima de giro, en grados por segundo
-    [SerializeField] private float maxSpinSpeed = 500f;
+    [SerializeField] private float maxSpinSpeed = 650f;
 
     [Header("Vueltas")]
+    // Puntos de la primera vuelta; la segunda en el mismo salto da el doble, la tercera el triple...
     [SerializeField] private int pointsPerFlip = 100;
     // Un poco menos de 360 para que sea más fácil
     [SerializeField] private float degreesPerFlip = 340f;
 
     [Header("Ayudas para niños")]
-    // Por debajo de esta altura el personaje se endereza solo
-    [SerializeField] private float landingHelpDistance = 3.5f;
+    // Por debajo de esta altura, si no se pulsa girar, el personaje se endereza solo
+    [SerializeField] private float landingHelpDistance = 2.5f;
     // Velocidad a la que se endereza, en grados por segundo
-    [SerializeField] private float landingHelpSpeed = 400f;
+    [SerializeField] private float landingHelpSpeed = 300f;
     // Si pulsa saltar un poco antes de tocar el suelo, también salta
     [SerializeField] private float jumpBufferTime = 0.2f;
     // Si pulsa saltar justo después de dejar el suelo, también salta
     [SerializeField] private float coyoteTime = 0.15f;
-    // Parte de la velocidad que conserva al tropezar con una roca o una bola
-    [SerializeField] private float stumbleSlowdown = 0.4f;
-    // Reaparece donde estaba hace estos segundos
-    [SerializeField] private float respawnSecondsBack = 1.5f;
-    // Segundos sin poder chocar después de reaparecer
-    [SerializeField] private float invulnerableTime = 2f;
 
     [Header("Referencias")]
     [SerializeField] private ScoreManager scoreManager;
     [SerializeField] private GameObject pauseMenuPanel;
     [SerializeField] private AudioClip jumpSound;
 
-    public bool IsInvulnerable => Time.time < invulnerableUntil;
     public bool IsGrounded => isGrounded;
 
     Rigidbody2D rb;
@@ -56,8 +48,6 @@ public class PlayerController : MonoBehaviour
     CrashDetector crashDetector;
     // Todos los suelos (icebergs, plataformas, rampas) que empujan al jugador
     SurfaceEffector2D[] surfaceEffectors;
-    // El personaje elegido en la pantalla de personajes
-    GameObject character;
 
     InputAction moveAction;
     InputAction jumpAction;
@@ -67,15 +57,11 @@ public class PlayerController : MonoBehaviour
     bool isPaused;
     float totalRotation;
     float previousRotation;
+    // Vueltas hechas en el salto actual
+    int flipsThisJump;
     float turboTimeLeft;
     float lastGroundedTime = -10f;
     float jumpPressedTime = -10f;
-    float invulnerableUntil;
-
-    // Sitios seguros por donde iba deslizando (para reaparecer allí)
-    readonly List<Vector2> safePositions = new List<Vector2>();
-    readonly List<float> safeTimes = new List<float>();
-    float nextSafeRecordTime;
 
     void Start()
     {
@@ -101,7 +87,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // Después de chocar no se puede mover ni ganar puntos
-        if (isPaused || (crashDetector != null && crashDetector.HasCrashed)) return;
+        if (isPaused || HasCrashed()) return;
 
         moveValue = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
 
@@ -113,13 +99,9 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (crashDetector != null && crashDetector.HasCrashed) return;
-
+        if (HasCrashed()) return;
         HelpLanding();
-        RecordSafePosition();
     }
-
-    // ---------- Métodos públicos (los llaman otros scripts) ----------
 
     // Lo llama el power-up de turbo
     public void ActivateTurbo(float seconds)
@@ -127,36 +109,9 @@ public class PlayerController : MonoBehaviour
         turboTimeLeft = Mathf.Max(turboTimeLeft, seconds);
     }
 
-    // Choca con una roca o una bola: pierde velocidad y da un saltito, pero no pierde vida
-    public void Stumble()
+    private bool HasCrashed()
     {
-        if (IsInvulnerable) return;
-
-        rb.linearVelocity *= stumbleSlowdown;
-        rb.AddForce(Vector2.up * 3f, ForceMode2D.Impulse);
-        invulnerableUntil = Time.time + 0.5f;
-
-        scoreManager.ShowMessage("¡Ups!", 1f);
-        Narrator.Say("ups");
-    }
-
-    // Vuelve a la nieve un poco antes del sitio donde se chocó
-    public void Respawn()
-    {
-        Vector2 position = GetRespawnPosition();
-
-        rb.position = position + Vector2.up * 0.5f;
-        rb.rotation = 0f;
-        rb.linearVelocity = Vector2.zero;
-        rb.angularVelocity = 0f;
-        transform.SetPositionAndRotation(rb.position, Quaternion.identity);
-
-        totalRotation = 0f;
-        previousRotation = 0f;
-        turboTimeLeft = 0f;
-        invulnerableUntil = Time.time + invulnerableTime;
-
-        StartCoroutine(Blink(invulnerableTime));
+        return crashDetector != null && crashDetector.HasCrashed;
     }
 
     // ---------- Controles ----------
@@ -174,8 +129,7 @@ public class PlayerController : MonoBehaviour
             PlayerPrefs.SetInt("SelectedCharacter", 0);
         }
 
-        character = characters.GetChild(selected).gameObject;
-        character.SetActive(true);
+        characters.GetChild(selected).gameObject.SetActive(true);
     }
 
     private void Spin()
@@ -208,7 +162,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Suma lo que gira en el aire. Cada vuelta completa da puntos.
+    // Suma lo que gira en el aire. Cada vuelta completa da puntos, y más si se encadenan.
     private void CountFlips()
     {
         float currentRotation = transform.eulerAngles.z;
@@ -217,6 +171,7 @@ public class PlayerController : MonoBehaviour
         {
             // Solo cuentan las vueltas en el aire
             totalRotation = 0f;
+            flipsThisJump = 0;
         }
         else
         {
@@ -226,12 +181,24 @@ public class PlayerController : MonoBehaviour
         if (Mathf.Abs(totalRotation) >= degreesPerFlip)
         {
             totalRotation = 0f;
-            scoreManager.AddPoints(pointsPerFlip);
-            scoreManager.ShowMessage("¡Vuelta! +" + pointsPerFlip, 1f);
-            Narrator.Say("vuelta");
+            flipsThisJump++;
+            GiveFlipPoints();
         }
 
         previousRotation = currentRotation;
+    }
+
+    private void GiveFlipPoints()
+    {
+        int points = pointsPerFlip * flipsThisJump;
+        scoreManager.AddPoints(points);
+
+        string text = "¡Vuelta!";
+        if (flipsThisJump == 2) text = "¡Doble vuelta!";
+        if (flipsThisJump >= 3) text = "¡Triple vuelta!";
+
+        scoreManager.ShowMessage(text + " +" + points, 1f);
+        Narrator.Say("vuelta");
     }
 
     // Salto que perdona: funciona si se pulsa un poco antes de aterrizar o justo al dejar el suelo
@@ -266,13 +233,13 @@ public class PlayerController : MonoBehaviour
         Time.timeScale = isPaused ? 0f : 1f;
     }
 
-    // ---------- Ayudas para niños ----------
+    // ---------- Ayuda para aterrizar ----------
 
-    // Al caer cerca del suelo, la tabla se pone como la cuesta,
-    // así es muy difícil aterrizar de cabeza
+    // Al caer cerca del suelo SIN pulsar girar, la tabla se pone como la cuesta.
+    // Si se está pulsando girar, no ayuda: así se pueden hacer volteretas hasta el final.
     private void HelpLanding()
     {
-        if (isGrounded || rb.linearVelocity.y > 0f) return;
+        if (isGrounded || rb.linearVelocity.y > 0f || moveValue.x != 0f) return;
 
         int floorMask = LayerMask.GetMask("Floor");
         RaycastHit2D hit = Physics2D.Raycast(rb.position, Vector2.down, landingHelpDistance, floorMask);
@@ -281,52 +248,6 @@ public class PlayerController : MonoBehaviour
         float slopeAngle = Mathf.Atan2(hit.normal.y, hit.normal.x) * Mathf.Rad2Deg - 90f;
         rb.angularVelocity = 0f;
         rb.MoveRotation(Mathf.MoveTowardsAngle(rb.rotation, slopeAngle, landingHelpSpeed * Time.fixedDeltaTime));
-    }
-
-    // Cada 0,25 s, si va deslizando por la nieve, guarda la posición
-    private void RecordSafePosition()
-    {
-        if (!isGrounded || Time.time < nextSafeRecordTime) return;
-        nextSafeRecordTime = Time.time + 0.25f;
-
-        safePositions.Add(rb.position);
-        safeTimes.Add(Time.time);
-
-        // Solo guarda los últimos 10 segundos
-        if (safePositions.Count > 40)
-        {
-            safePositions.RemoveAt(0);
-            safeTimes.RemoveAt(0);
-        }
-    }
-
-    private Vector2 GetRespawnPosition()
-    {
-        if (safePositions.Count == 0) return rb.position;
-
-        // La posición más nueva que se guardó hace al menos respawnSecondsBack segundos
-        for (int i = safePositions.Count - 1; i >= 0; i--)
-        {
-            if (Time.time - safeTimes[i] >= respawnSecondsBack) return safePositions[i];
-        }
-        return safePositions[0];
-    }
-
-    // El personaje parpadea mientras no se puede chocar
-    private IEnumerator Blink(float seconds)
-    {
-        SpriteRenderer[] renderers = character.GetComponentsInChildren<SpriteRenderer>(true);
-        float end = Time.time + seconds;
-        bool visible = true;
-
-        while (Time.time < end)
-        {
-            visible = !visible;
-            foreach (SpriteRenderer r in renderers) r.enabled = visible;
-            yield return new WaitForSeconds(0.1f);
-        }
-
-        foreach (SpriteRenderer r in renderers) r.enabled = true;
     }
 
     // ---------- Colisiones ----------

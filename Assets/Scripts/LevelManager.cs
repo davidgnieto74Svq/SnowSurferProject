@@ -48,6 +48,10 @@ public class LevelManager : MonoBehaviour
         {
             if (GameSession.IsCollected(portal.name)) Destroy(portal.gameObject);
         }
+        foreach (PowerUpManager powerUp in FindObjectsByType<PowerUpManager>())
+        {
+            if (GameSession.IsCollected(powerUp.name)) Destroy(powerUp.gameObject);
+        }
     }
 
     void Update()

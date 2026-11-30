@@ -1,8 +1,7 @@
 using UnityEngine;
 
-// Obstáculo (por ejemplo, una roca). Si el jugador lo toca, tropieza y pierde velocidad
-// (no pierde vida, es un juego para niños pequeños) y la roca se rompe en nieve.
-// Lo mejor es saltarlo para no perder velocidad (y ganar puntos con JumpOverBonus).
+// Obstáculo (por ejemplo, una roca). Si el jugador lo toca, se choca y pierde una vida.
+// Hay que saltarlo (y saltarlo da puntos extra con JumpOverBonus).
 [RequireComponent(typeof(Collider2D))]
 public class Obstacle : MonoBehaviour
 {
@@ -20,11 +19,7 @@ public class Obstacle : MonoBehaviour
     {
         if (body == null) return;
 
-        PlayerController player = body.GetComponent<PlayerController>();
-        if (player == null || player.IsInvulnerable) return;
-
-        player.Stumble();
-        SnowSpray.Burst(transform.position, 40, 1.5f, new Color(0.85f, 0.9f, 1f));
-        gameObject.SetActive(false);
+        CrashDetector crashDetector = body.GetComponent<CrashDetector>();
+        if (crashDetector != null) crashDetector.Crash();
     }
 }

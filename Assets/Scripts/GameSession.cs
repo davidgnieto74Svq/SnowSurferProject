@@ -59,7 +59,8 @@ public static class GameSession
     }
 
     // Se llama cuando empieza un nivel.
-    // Si es el mismo nivel otra vez, se pierden los puntos ganados en ese nivel.
+    // Si es el mismo nivel otra vez (el jugador se chocó), los objetos que ya usó
+    // (copos, estrella, turbo) no vuelven a salir.
     public static void BeginLevel(string levelName)
     {
         if (levelName == currentLevel)
@@ -70,10 +71,10 @@ public static class GameSession
         {
             currentLevel = levelName;
             scoreAtLevelStart = Score;
+            collectedItems.Clear();
         }
 
         LevelTime = 0f;
-        collectedItems.Clear();
     }
 
     public static bool IsCollected(string id)
