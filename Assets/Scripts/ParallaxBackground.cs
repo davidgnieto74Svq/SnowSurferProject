@@ -1,11 +1,11 @@
 using UnityEngine;
 
-// Parallax background that follows the camera.
-// Each layer is a GameObject with 3 copies of the same sprite side by side (left, center, right),
-// so it can repeat forever horizontally.
-// followX / followY: 1 = moves with the camera (looks infinitely far, like the sky),
-//                    0 = stays still in the world (like the ground).
-// Runs after Cinemachine has moved the camera, so the background doesn't shake.
+// Fondo con efecto parallax que sigue a la cámara.
+// Cada capa es un objeto con 3 copias del mismo dibujo una al lado de otra (izquierda, centro, derecha),
+// así se puede repetir sin fin hacia los lados.
+// followX / followY: 1 = se mueve con la cámara (parece muy lejos, como el cielo)
+//                    0 = se queda quieto en el mundo (como el suelo)
+// Se ejecuta después de que Cinemachine mueva la cámara, para que el fondo no tiemble.
 [DefaultExecutionOrder(10000)]
 public class ParallaxBackground : MonoBehaviour
 {
@@ -31,7 +31,7 @@ public class ParallaxBackground : MonoBehaviour
 
         foreach (Layer layer in layers)
         {
-            // Start every layer centered on the camera
+            // Todas las capas empiezan centradas en la cámara
             layer.root.position = new Vector3(cameraStartPosition.x, cameraStartPosition.y, layer.root.position.z);
             layer.startPosition = layer.root.position;
 
@@ -49,7 +49,7 @@ public class ParallaxBackground : MonoBehaviour
             float x = layer.startPosition.x + cameraMovement.x * layer.followX;
             float y = layer.startPosition.y + cameraMovement.y * layer.followY;
 
-            // Jump one tile when the camera gets too far, so the 3 copies always cover the view
+            // Cuando la cámara se aleja, salta una copia para que las 3 copias siempre la cubran
             if (layer.tileWidth > 0f)
             {
                 float distance = cameraTransform.position.x - x;

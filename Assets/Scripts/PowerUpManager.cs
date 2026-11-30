@@ -1,76 +1,50 @@
-using System.Collections;
 using UnityEngine;
 
+// Power-up de turbo: cuando el jugador lo toca, va muy rápido durante unos segundos.
+// El icono (primer hijo) late para que se vea bien.
+[RequireComponent(typeof(Collider2D))]
 public class PowerUpManager : MonoBehaviour
 {
-    [SerializeField] private float scaleMultiplier = 1.5f; 
-    [SerializeField] private float scaleDuration = 2.5f;
-    [SerializeField] private float animationDuration = 0.15f;
+    [SerializeField] private float turboDuration = 3f;
     [SerializeField] private AudioClip powerUpSound;
+    [SerializeField] private float pulseSpeed = 5f;
+    [SerializeField] private float pulseAmount = 0.15f;
 
-    private AudioSource audioSource;
+    AudioSource audioSource;
+    Transform icon;
+    Vector3 iconScale;
+    bool used;
 
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        icon = transform.GetChild(0);
+        iconScale = icon.localScale;
+    }
+
+    void Update()
+    {
+        if (used) return;
+        icon.localScale = iconScale * (1f + Mathf.Sin(Time.time * pulseSpeed) * pulseAmount);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-        {
-            //disable the collider and sprite renderer of the power-up object
-            GetComponent<Collider2D>().enabled = false; 
-            transform.GetChild(0).GetComponent<SpriteRenderer>().enabled = false;
+        if (used) return;
 
-            //Play the power-up sound
-            audioSource.PlayOneShot(powerUpSound);
-            
-            //Start the scaling coroutine
-            StartCoroutine(ScalePlayer(other.transform));            
-        }        
-    }    
+        PlayerController player = other.GetComponentInParent<PlayerController>();
+        if (player == null) return;
 
-    private IEnumerator ScalePlayer(Transform player)
-    {
-        Vector3 originalScale = player.localScale;
-        Vector3 bigScale = originalScale * scaleMultiplier;
+        used = true;
+        GetComponent<Collider2D>().enabled = false;
+        icon.gameObject.SetActive(false);
 
-        float elapsedTime = 0f;
+        if (audioSource != null && powerUpSound != null) audioSource.PlayOneShot(powerUpSound);
 
-        // PHASE 1: Grow quickly
-        while (elapsedTime < animationDuration)
-        {
-            elapsedTime += Time.deltaTime;
+        player.ActivateTurbo(turboDuration);
 
-            float t = Mathf.Clamp01(elapsedTime / animationDuration);
-
-            player.localScale = Vector3.Lerp(
-                originalScale, bigScale, t);
-
-            yield return null;
-        }
-
-        player.localScale = bigScale;
-
-        // PHASE 2: Keep the increased size
-        yield return new WaitForSeconds(scaleDuration);
-
-        // PHASE 3: Return to original size
-        elapsedTime = 0f;
-
-        while (elapsedTime < animationDuration)
-        {
-            elapsedTime += Time.deltaTime;
-
-            float t = Mathf.Clamp01(elapsedTime / animationDuration);
-
-            player.localScale = Vector3.Lerp(
-                bigScale, originalScale, t);
-
-            yield return null;
-        }
-
-        player.localScale = originalScale;
-    }    
+        ScoreManager hud = FindAnyObjectByType<ScoreManager>();
+        if (hud != null) hud.ShowMessage("¡TURBO!", 1.5f);
+        Narrator.Say("turbo");
+    }
 }

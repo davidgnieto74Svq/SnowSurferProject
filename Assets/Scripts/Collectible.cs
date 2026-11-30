@@ -1,11 +1,11 @@
 using UnityEngine;
 
-// Snowflake that gives points when the player touches it.
-// It spins and floats up and down so it's easy to see.
+// Copo de nieve que da puntos cuando el jugador lo toca.
+// Gira y flota arriba y abajo para que se vea bien.
 [RequireComponent(typeof(Collider2D))]
 public class Collectible : MonoBehaviour
 {
-    [SerializeField] private int points = 50;
+    [SerializeField] private int points = 25;
     [SerializeField] private AudioClip collectSound;
     [SerializeField] private float spinSpeed = 60f;
     [SerializeField] private float floatHeight = 0.3f;
@@ -18,7 +18,8 @@ public class Collectible : MonoBehaviour
     void Start()
     {
         startPosition = transform.position;
-        floatOffset = Random.Range(0f, 6f); // so they don't all move at the same time
+        // Así no se mueven todos a la vez
+        floatOffset = Random.Range(0f, 6f);
     }
 
     void Update()
@@ -42,6 +43,11 @@ public class Collectible : MonoBehaviour
 
         if (collectSound != null)
             AudioSource.PlayClipAtPoint(collectSound, Camera.main.transform.position);
+
+        // Accesibilidad: la voz dice lo que se ha cogido
+        Narrator.Say("copo");
+        // Destello dorado
+        SnowSpray.Burst(transform.position, 18, 0.7f, new Color(1f, 0.92f, 0.45f));
 
         Destroy(gameObject);
     }

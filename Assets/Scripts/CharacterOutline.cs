@@ -1,13 +1,14 @@
 using UnityEngine;
 
-// Accessibility: draws a dark outline around the character so it stands out on the white snow.
-// It creates 4 dark copies of the sprite (up, down, left, right) behind it,
-// and copies the current animation frame every frame.
+// Accesibilidad: dibuja un contorno oscuro alrededor del personaje para que se vea bien sobre la nieve.
+// Crea 4 copias oscuras del dibujo (arriba, abajo, izquierda y derecha) detrás de él
+// y en cada fotograma copia el dibujo actual de la animación.
 [RequireComponent(typeof(SpriteRenderer))]
 public class CharacterOutline : MonoBehaviour
 {
     [SerializeField] private Color outlineColor = new Color(0.02f, 0.05f, 0.15f, 1f);
-    [SerializeField] private float thickness = 0.1f; // In world units
+    // Grosor en unidades del mundo
+    [SerializeField] private float thickness = 0.1f;
 
     SpriteRenderer mainRenderer;
     SpriteRenderer[] copies;
@@ -22,7 +23,8 @@ public class CharacterOutline : MonoBehaviour
         {
             GameObject copy = new GameObject("Outline");
             copy.transform.SetParent(transform, false);
-            // Convert the world thickness to local units (the character can be scaled)
+
+            // Pasa el grosor a unidades locales (el personaje puede estar escalado)
             Vector3 scale = transform.lossyScale;
             copy.transform.localPosition = new Vector3(directions[i].x * thickness / scale.x, directions[i].y * thickness / scale.y, 0f);
 

@@ -1,67 +1,61 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Línea de meta: da el bonus de récord, enseña las estrellas y carga la siguiente escena
+// de la lista de Build Settings.
 public class FinishLine : MonoBehaviour
 {
-
-    // Reference to the particle system
     [SerializeField] private ParticleSystem finishParticles;
-    [SerializeField] private AudioClip finishSound; // Reference to the finish sound effect
+    [SerializeField] private AudioClip finishSound;
+    [SerializeField] private float timeBeforeNextLevel = 2.5f;
 
-    AudioSource audioSource; // Reference to the AudioSource component
-    bool hasFinished; // The player has several colliders: only finish once
+    AudioSource audioSource;
+    // El jugador tiene varios colliders: solo se termina una vez
+    bool hasFinished;
 
     void Start()
     {
-        // Get the AudioSource component attached to this GameObject
         audioSource = GetComponent<AudioSource>();
     }
 
-    // This method is called when another collider enters the trigger
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (hasFinished) return;
+        if (hasFinished || !other.CompareTag("Player")) return;
+        hasFinished = true;
 
-        if (other.CompareTag("Player"))
+        finishParticles.Play();
+        audioSource.PlayOneShot(finishSound);
+
+        ShowResults();
+        Invoke(nameof(NextLevel), timeBeforeNextLevel);
+    }
+
+    // Récord de tiempo (+50 puntos solo si bate su mejor tiempo) y estrellas conseguidas
+    private void ShowResults()
+    {
+        if (LevelManager.Instance == null) return;
+
+        int bonus = LevelManager.Instance.FinishLevel();
+        int stars = LevelManager.Instance.GetStars();
+        string time = ScoreManager.FormatTime(GameSession.LevelTime);
+
+        ScoreManager hud = FindAnyObjectByType<ScoreManager>();
+        if (hud != null)
         {
-            hasFinished = true;
+            if (bonus > 0)
+                hud.ShowMessage("¡Meta! " + time + "\n¡NUEVO RÉCORD! +" + bonus, timeBeforeNextLevel);
+            else
+                hud.ShowMessage("¡Meta! " + time, timeBeforeNextLevel);
 
-            //Play Particles
-            finishParticles.Play();
-
-            //Play Sound
-            audioSource.PlayOneShot(finishSound);
-
-            // Time bonus: the faster, the more points
-            if (LevelManager.Instance != null)
-            {
-                int bonus = LevelManager.Instance.FinishLevel();
-                ScoreManager hud = FindAnyObjectByType<ScoreManager>();
-                if (hud != null)
-                {
-                    string time = ScoreManager.FormatTime(GameSession.LevelTime);
-                    hud.ShowMessage("¡Meta! " + time + "\nBonus de tiempo +" + bonus, 3f);
-                }
-            }
-
-            // Load the next level after a short delay
-            Invoke(nameof(NextLevel), 2.5f);
-
+            hud.ShowStars(stars);
         }
-    }
-void NextLevel()
-    {
-        // Load the next scene in the build settings
-        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(currentSceneIndex + 1);
 
-
+        // Dice "¡Una estrella!", "¡Dos estrellas!" o "¡Tres estrellas!"
+        Narrator.Say("estrellas" + stars);
     }
-    /// <summary>
-    /// Reloads the current scene after a delay.
-    /// </summary>
-    void ReloadScene()
+
+    private void NextLevel()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 }

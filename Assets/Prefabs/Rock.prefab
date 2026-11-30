@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 1059149944989100423}
   - component: {fileID: 4227682186905455301}
   - component: {fileID: 2724597451532209373}
+  - component: {fileID: 2089872743575786987}
   m_Layer: 0
   m_Name: Rock
   m_TagString: Untagged
@@ -121,7 +122,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 385733785145669771}
@@ -295,3 +296,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a33da64432bd533479b1313b4dac71aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Obstacle
+--- !u!114 &2089872743575786987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5903619720268473940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 416c0a8b51c5ef34195e333e7e19673a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JumpOverBonus
+  points: 5

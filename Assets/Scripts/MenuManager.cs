@@ -1,19 +1,29 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Métodos para los botones de los menús (se asignan en el OnClick de cada botón).
 public class MenuManager : MonoBehaviour
 {
-    // "Play" button of the main menu: first show the screen that explains the game
+    // ---------- Juego ----------
+
+    // Botón "Jugar" del menú: ir a elegir personaje (al elegirlo empieza la partida)
     public void PlayGame()
     {
-         SceneManager.LoadScene("HowToPlay");
+        SceneManager.LoadScene("Characters");
     }
 
-    // "Let's play" button of the HowToPlay screen
+    // Tarjetas de personaje: guarda el elegido y empieza la partida (sencillo para niños pequeños)
+    public void SelectCharacter(int characterIndex)
+    {
+        PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
+        StartGame();
+    }
+
     public void StartGame()
     {
-         GameSession.StartNewGame(); // New game: score starts at 0
-         SceneManager.LoadScene("Level1");
+        // Partida nueva: 0 puntos y 3 vidas
+        GameSession.StartNewGame();
+        SceneManager.LoadScene("Level1");
     }
 
     public void ExitGame()
@@ -21,9 +31,11 @@ public class MenuManager : MonoBehaviour
         Application.Quit();
     }
 
-    public void GoToCredits()
+    // ---------- Pantallas ----------
+
+    public void GoToMenu()
     {
-        SceneManager.LoadScene("Credit"); // The scene file is Credit.unity
+        SceneManager.LoadScene("Menu");
     }
 
     public void GoToCharacters()
@@ -31,15 +43,13 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene("Characters");
     }
 
-    public void GoToMenu()
+    public void GoToHowToPlay()
     {
-        SceneManager.LoadScene("Menu");
+        SceneManager.LoadScene("HowToPlay");
     }
 
-    public void SelectCharacter(int characterIndex)
+    public void GoToCredits()
     {
-        PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
-        GoToMenu();
+        SceneManager.LoadScene("Credit");
     }
-
 }

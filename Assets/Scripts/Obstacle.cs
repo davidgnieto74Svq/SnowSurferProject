@@ -1,28 +1,30 @@
 using UnityEngine;
 
-// Static obstacle (e.g. a rock). If the player hits it, the player crashes.
-// The player has to jump over it.
+// Obstáculo (por ejemplo, una roca). Si el jugador lo toca, tropieza y pierde velocidad
+// (no pierde vida, es un juego para niños pequeños) y la roca se rompe en nieve.
+// Lo mejor es saltarlo para no perder velocidad (y ganar puntos con JumpOverBonus).
 [RequireComponent(typeof(Collider2D))]
 public class Obstacle : MonoBehaviour
 {
     void OnCollisionEnter2D(Collision2D collision)
     {
-        TryCrash(collision.rigidbody);
+        Hit(collision.rigidbody);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        TryCrash(other.attachedRigidbody);
+        Hit(other.attachedRigidbody);
     }
 
-    void TryCrash(Rigidbody2D body)
+    private void Hit(Rigidbody2D body)
     {
-        if (body == null || !body.CompareTag("Player")) return;
+        if (body == null) return;
 
-        CrashDetector crashDetector = body.GetComponentInChildren<CrashDetector>();
-        if (crashDetector != null)
-        {
-            crashDetector.Crash();
-        }
+        PlayerController player = body.GetComponent<PlayerController>();
+        if (player == null || player.IsInvulnerable) return;
+
+        player.Stumble();
+        SnowSpray.Burst(transform.position, 40, 1.5f, new Color(0.85f, 0.9f, 1f));
+        gameObject.SetActive(false);
     }
 }

@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Saves the 3 best scores (name + points) with PlayerPrefs, so they stay after closing the game.
+// Guarda las 3 mejores puntuaciones (nombre y puntos) con PlayerPrefs,
+// así se conservan aunque se cierre el juego.
 public static class HighScores
 {
     public const int MaxEntries = 3;
@@ -18,6 +19,7 @@ public static class HighScores
         for (int i = 0; i < MaxEntries; i++)
         {
             if (!PlayerPrefs.HasKey("HighScoreName" + i)) break;
+
             entries.Add(new Entry
             {
                 name = PlayerPrefs.GetString("HighScoreName" + i),
@@ -27,10 +29,11 @@ public static class HighScores
         return entries;
     }
 
-    // True if this score is good enough to enter the top 3
+    // Devuelve true si la puntuación es suficiente para entrar en el top 3
     public static bool IsHighScore(int score)
     {
         if (score <= 0) return false;
+
         List<Entry> entries = Load();
         return entries.Count < MaxEntries || score > entries[entries.Count - 1].score;
     }
@@ -39,15 +42,14 @@ public static class HighScores
     {
         List<Entry> entries = Load();
         entries.Add(new Entry { name = playerName, score = score });
-        entries.Sort((a, b) => b.score.CompareTo(a.score)); // highest first
 
-        for (int i = 0; i < MaxEntries; i++)
+        // Ordena de mayor a menor
+        entries.Sort((a, b) => b.score.CompareTo(a.score));
+
+        for (int i = 0; i < MaxEntries && i < entries.Count; i++)
         {
-            if (i < entries.Count)
-            {
-                PlayerPrefs.SetString("HighScoreName" + i, entries[i].name);
-                PlayerPrefs.SetInt("HighScoreValue" + i, entries[i].score);
-            }
+            PlayerPrefs.SetString("HighScoreName" + i, entries[i].name);
+            PlayerPrefs.SetInt("HighScoreValue" + i, entries[i].score);
         }
         PlayerPrefs.Save();
     }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// Bonus round: the player has a few seconds to collect as many snowflakes as possible.
-// When the time is over (or the player crashes) it goes back to the level.
+// Ronda bonus: el jugador tiene unos segundos para coger todos los copos que pueda.
+// Cuando se acaba el tiempo (o se choca) vuelve al nivel.
 public class BonusRound : MonoBehaviour
 {
     public static BonusRound Instance { get; private set; }
@@ -24,8 +24,10 @@ public class BonusRound : MonoBehaviour
     {
         TimeLeft = duration;
         pointsAtStart = GameSession.Score;
+
         hud = FindAnyObjectByType<ScoreManager>();
         if (hud != null) hud.ShowMessage("¡BONUS!\nRecoge los copos", 2.5f);
+        Narrator.Say("bonusinicio");
     }
 
     void Update()
@@ -46,10 +48,11 @@ public class BonusRound : MonoBehaviour
         ended = true;
 
         if (hud != null) hud.ShowMessage("Bonus: +" + PointsWon, 2f);
+        Narrator.Say("bonusfin");
         Invoke(nameof(GoBack), 2f);
     }
 
-    void GoBack()
+    private void GoBack()
     {
         GameSession.ReturnFromBonus();
     }

@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Keeps the game data between scenes: total score, level time and the bonus round.
-// It's a static class, so it isn't attached to any GameObject and it survives scene changes.
+// Guarda los datos de la partida entre escenas: puntos, vidas, tiempo del nivel y la ronda bonus.
+// Es una clase estática: no va en ningún objeto y no se borra al cambiar de escena.
 public static class GameSession
 {
     public const int MaxLives = 3;
@@ -16,21 +16,22 @@ public static class GameSession
     static int scoreAtLevelStart;
     static string currentLevel = "";
 
-    // Where to go back after the bonus round
+    // Adónde volver después de la ronda bonus
     static string bonusReturnScene;
     static Vector3 bonusReturnPosition;
     static float bonusReturnTime;
 
-    // Snowflakes and bonus stars already taken in this level (so they don't appear again after the bonus round)
+    // Copos y estrellas ya cogidos en este nivel (para que no vuelvan a salir después del bonus)
     static readonly HashSet<string> collectedItems = new HashSet<string>();
 
-    // Reset everything when Play starts (also works if "Domain Reload" is disabled in the editor)
+    // Lo reinicia todo al pulsar Play (también si el "Domain Reload" está desactivado en el editor)
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay()
     {
         StartNewGame();
     }
 
+    // Partida nueva: 0 puntos y 3 vidas
     public static void StartNewGame()
     {
         Score = 0;
@@ -47,8 +48,8 @@ public static class GameSession
         Score += points;
     }
 
-    // The player crashed: one life less and the score goes back to 0.
-    // Returns true if there are lives left (false = game over).
+    // El jugador se ha chocado: una vida menos y los puntos vuelven a 0.
+    // Devuelve true si le quedan vidas (false = fin del juego).
     public static bool LoseLife()
     {
         Lives = Mathf.Max(0, Lives - 1);
@@ -57,8 +58,8 @@ public static class GameSession
         return Lives > 0;
     }
 
-    // Called when a level scene starts.
-    // If it's the same level again (the player crashed), the points won in that level are lost.
+    // Se llama cuando empieza un nivel.
+    // Si es el mismo nivel otra vez, se pierden los puntos ganados en ese nivel.
     public static void BeginLevel(string levelName)
     {
         if (levelName == currentLevel)
@@ -85,6 +86,17 @@ public static class GameSession
         collectedItems.Add(id);
     }
 
+    // Cuántos objetos cogidos en este nivel empiezan por este nombre (por ejemplo "Snowflake")
+    public static int CountCollected(string namePrefix)
+    {
+        int count = 0;
+        foreach (string id in collectedItems)
+        {
+            if (id.StartsWith(namePrefix)) count++;
+        }
+        return count;
+    }
+
     public static void GoToBonus(string bonusScene, Vector3 returnPosition)
     {
         bonusReturnScene = SceneManager.GetActiveScene().name;
@@ -99,7 +111,7 @@ public static class GameSession
         SceneManager.LoadScene(bonusReturnScene);
     }
 
-    // Used by the LevelManager when the level loads after the bonus round
+    // Lo usa el LevelManager cuando el nivel se carga al volver del bonus
     public static bool TryGetBonusReturn(out Vector3 position)
     {
         position = bonusReturnPosition;

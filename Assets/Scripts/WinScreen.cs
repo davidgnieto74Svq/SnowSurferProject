@@ -2,13 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-// Final screen: shows the total score, asks for the player's name if it's a top 3 score
-// and shows the table with the 3 best players.
+// Pantalla final: enseña los puntos totales, pide el nombre si está entre los 3 mejores
+// y enseña la tabla con los 3 mejores jugadores.
 public class WinScreen : MonoBehaviour
 {
     [SerializeField] private TMP_Text finalScoreText;
     [SerializeField] private TMP_Text highScoresText;
-    [SerializeField] private GameObject nameEntry;        // Panel with the input field and the save button
+    // Panel con la casilla del nombre y el botón de guardar
+    [SerializeField] private GameObject nameEntry;
     [SerializeField] private TMP_InputField nameInput;
 
     bool saved;
@@ -19,6 +20,7 @@ public class WinScreen : MonoBehaviour
 
         bool isHighScore = HighScores.IsHighScore(GameSession.Score);
         nameEntry.SetActive(isHighScore);
+
         if (isHighScore)
         {
             nameInput.text = "";
@@ -29,7 +31,7 @@ public class WinScreen : MonoBehaviour
         ShowHighScores();
     }
 
-    // Called by the "Guardar" button (and when pressing Enter in the input field)
+    // Lo llama el botón "Guardar" (y la tecla Enter en la casilla del nombre)
     public void SaveName()
     {
         if (saved) return;
@@ -44,10 +46,11 @@ public class WinScreen : MonoBehaviour
         ShowHighScores();
     }
 
-    void ShowHighScores()
+    private void ShowHighScores()
     {
         List<HighScores.Entry> entries = HighScores.Load();
         string text = "MEJORES PUNTUACIONES\n";
+
         for (int i = 0; i < HighScores.MaxEntries; i++)
         {
             if (i < entries.Count)

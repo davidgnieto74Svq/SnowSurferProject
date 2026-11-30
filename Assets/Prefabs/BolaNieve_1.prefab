@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 95e21b6e83f42654d9535d7e0bc5233c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: db075a1cab1a439e8fd8b34492538b15, type: 3}
   m_Color: {r: 0.05, g: 0.08, b: 0.2, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 4103163970402090129}
   - component: {fileID: 1727664639652933195}
   - component: {fileID: 2569391423362606322}
+  - component: {fileID: 4475327465357432644}
   m_Layer: 0
   m_Name: BolaNieve_1
   m_TagString: Untagged
@@ -177,7 +178,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 95e21b6e83f42654d9535d7e0bc5233c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: db075a1cab1a439e8fd8b34492538b15, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -253,7 +254,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.38854167, y: 0.38854167}
     newSize: {x: 0.5, y: 0.5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -275,11 +276,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 6
   activationDistance: 20
-  groundCheckDistance: 2.04
-  rayStartHeight: 1
-  rotationSpeed: 10
   floorLayer:
     serializedVersion: 2
     m_Bits: 64
+  rayStartHeight: 1
+  groundCheckDistance: 2.04
+  rotationSpeed: 10
+  rollLikeBall: 1
   growthPerUnit: 0.03
   maxSizeMultiplier: 1.35
+  snowSpray: 1
+--- !u!114 &4475327465357432644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3511401889263389335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 416c0a8b51c5ef34195e333e7e19673a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JumpOverBonus
+  points: 5

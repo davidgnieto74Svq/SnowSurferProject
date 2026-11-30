@@ -343,6 +343,7 @@ GameObject:
   - component: {fileID: 452190048}
   - component: {fileID: 452190047}
   - component: {fileID: 452190046}
+  - component: {fileID: 452190049}
   m_Layer: 5
   m_Name: Button Credits
   m_TagString: Untagged
@@ -464,6 +465,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 452190044}
   m_CullTransparentMesh: 1
+--- !u!114 &452190049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452190044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f68d30b9042964049ab4df5dd385ce80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeakOnHover
+  clipName: creditos
 --- !u!1 &506146855
 GameObject:
   m_ObjectHideFlags: 0
@@ -1080,6 +1094,7 @@ GameObject:
   - component: {fileID: 1416922526}
   - component: {fileID: 1416922525}
   - component: {fileID: 1416922524}
+  - component: {fileID: 1416922527}
   m_Layer: 5
   m_Name: Button Exit
   m_TagString: Untagged
@@ -1201,6 +1216,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1416922522}
   m_CullTransparentMesh: 1
+--- !u!114 &1416922527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416922522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f68d30b9042964049ab4df5dd385ce80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeakOnHover
+  clipName: salir
 --- !u!1 &1513061468
 GameObject:
   m_ObjectHideFlags: 0
@@ -1624,6 +1652,7 @@ GameObject:
   - component: {fileID: 1883798736}
   - component: {fileID: 1883798735}
   - component: {fileID: 1883798734}
+  - component: {fileID: 1883798737}
   m_Layer: 5
   m_Name: Button Play
   m_TagString: Untagged
@@ -1745,6 +1774,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1883798732}
   m_CullTransparentMesh: 1
+--- !u!114 &1883798737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883798732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f68d30b9042964049ab4df5dd385ce80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeakOnHover
+  clipName: jugar
 --- !u!1 &1982784030
 GameObject:
   m_ObjectHideFlags: 0
@@ -1757,6 +1799,7 @@ GameObject:
   - component: {fileID: 1982784034}
   - component: {fileID: 1982784033}
   - component: {fileID: 1982784032}
+  - component: {fileID: 1982784035}
   m_Layer: 5
   m_Name: Button Character
   m_TagString: Untagged
@@ -1878,6 +1921,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1982784030}
   m_CullTransparentMesh: 1
+--- !u!114 &1982784035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1982784030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f68d30b9042964049ab4df5dd385ce80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeakOnHover
+  clipName: personajes
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
