@@ -52,3 +52,6 @@ sysinfo.txt
 *.apk
 *.aab
 *.unitypackage
+# Escenas de recuperación que crea Unity si se cierra de golpe
+[Aa]ssets/_Recovery/
+[Aa]ssets/_Recovery.meta
