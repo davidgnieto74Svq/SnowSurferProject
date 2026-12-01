@@ -18,18 +18,12 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float rayStartHeight = 2f;
     // Largo extra del rayo por debajo de la bola
     [SerializeField] private float groundCheckDistance = 1.5f;
-    // Solo si no rueda: lo rápido que se inclina con la cuesta
-    [SerializeField] private float rotationSpeed = 10f;
 
     [Header("Bola de nieve")]
-    // Gira al moverse (en vez de inclinarse con la cuesta)
-    [SerializeField] private bool rollLikeBall = true;
     // Tamaño que gana por cada unidad que rueda
     [SerializeField] private float growthPerUnit = 0.03f;
     // Tamaño máximo (1,35 = un 35 % más grande), así se puede seguir saltando
     [SerializeField] private float maxSizeMultiplier = 1.35f;
-    // Suelta nieve por detrás mientras rueda por el suelo
-    [SerializeField] private bool snowSpray = true;
 
     Rigidbody2D rb;
     Collider2D ownCollider;
@@ -58,8 +52,8 @@ public class Enemy : MonoBehaviour
         // Cinemático: la gravedad y la nieve no lo mueven, lo mueve este script
         rb.bodyType = RigidbodyType2D.Kinematic;
 
-        if (rollLikeBall) SetupRollingBall();
-        if (snowSpray) SetupSpray();
+        SetupRollingBall();
+        SetupSpray();
 
         floorFilter = new ContactFilter2D();
         floorFilter.SetLayerMask(floorLayer);
@@ -170,19 +164,11 @@ public class Enemy : MonoBehaviour
         Vector2 surfacePosition = new Vector2(rb.position.x, hit.point.y + heightAboveHit);
         rb.MovePosition(surfacePosition + tangent * (moveSpeed * Time.fixedDeltaTime));
 
-        if (rollLikeBall)
-        {
-            // Rodar hacia la izquierda = girar al contrario de las agujas del reloj.
-            // Ángulo girado = distancia / radio.
-            float radius = Mathf.Max(groundOffset, 0.1f);
-            rollAngle += moveSpeed * Time.fixedDeltaTime / radius * Mathf.Rad2Deg;
-            rb.MoveRotation(rollAngle);
-        }
-        else
-        {
-            float targetAngle = Mathf.Atan2(hit.normal.y, hit.normal.x) * Mathf.Rad2Deg - 90f;
-            rb.MoveRotation(Mathf.LerpAngle(rb.rotation, targetAngle, rotationSpeed * Time.fixedDeltaTime));
-        }
+        // Rodar hacia la izquierda = girar al contrario de las agujas del reloj.
+        // Ángulo girado = distancia / radio.
+        float radius = Mathf.Max(groundOffset, 0.1f);
+        rollAngle += moveSpeed * Time.fixedDeltaTime / radius * Mathf.Rad2Deg;
+        rb.MoveRotation(rollAngle);
     }
 
     // Devuelve el suelo más cercano debajo que NO sea el propio collider de la bola

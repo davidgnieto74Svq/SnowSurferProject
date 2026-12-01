@@ -53,7 +53,8 @@ public class CrashDetector : MonoBehaviour
         gameOver = !GameSession.LoseLife();
 
         PlaySound(gameOver && gameOverSound != null ? gameOverSound : crashSound);
-        Narrator.Say(gameOver ? "gameover" : "vida");
+        if (gameOver) Narrator.Say("gameover");
+        else Narrator.Say(GameSettings.EndlessLives ? "otravez" : "vida");
         ShowMessage();
 
         // Espera para que se pueda leer el mensaje (y oír entero el sonido de game over)
@@ -72,6 +73,8 @@ public class CrashDetector : MonoBehaviour
 
         if (gameOver)
             hud.ShowMessage("GAME OVER", timeBeforeGameOver);
+        else if (GameSettings.EndlessLives)
+            hud.ShowMessage("¡Otra vez!", timeBeforeRestart);
         else
             hud.ShowMessage("¡Has perdido una vida!\nTe quedan " + GameSession.Lives, timeBeforeRestart);
     }

@@ -11,10 +11,10 @@ public static class GameSession
     public static int Score { get; private set; }
     public static int Lives { get; private set; } = MaxLives;
     public static float LevelTime { get; set; }
-    public static bool ReturningFromBonus { get; private set; }
 
     static int scoreAtLevelStart;
     static string currentLevel = "";
+    static bool returningFromBonus;
 
     // Adónde volver después de la ronda bonus
     static string bonusReturnScene;
@@ -39,7 +39,7 @@ public static class GameSession
         scoreAtLevelStart = 0;
         currentLevel = "";
         LevelTime = 0f;
-        ReturningFromBonus = false;
+        returningFromBonus = false;
         collectedItems.Clear();
     }
 
@@ -49,10 +49,11 @@ public static class GameSession
     }
 
     // El jugador se ha chocado: una vida menos y los puntos vuelven a 0.
+    // Con la opción "Vidas sin fin" no se pierde la vida.
     // Devuelve true si le quedan vidas (false = fin del juego).
     public static bool LoseLife()
     {
-        Lives = Mathf.Max(0, Lives - 1);
+        if (!GameSettings.EndlessLives) Lives = Mathf.Max(0, Lives - 1);
         Score = 0;
         scoreAtLevelStart = 0;
         return Lives > 0;
@@ -108,7 +109,7 @@ public static class GameSession
 
     public static void ReturnFromBonus()
     {
-        ReturningFromBonus = true;
+        returningFromBonus = true;
         SceneManager.LoadScene(bonusReturnScene);
     }
 
@@ -116,9 +117,9 @@ public static class GameSession
     public static bool TryGetBonusReturn(out Vector3 position)
     {
         position = bonusReturnPosition;
-        if (!ReturningFromBonus) return false;
+        if (!returningFromBonus) return false;
 
-        ReturningFromBonus = false;
+        returningFromBonus = false;
         LevelTime = bonusReturnTime;
         return true;
     }

@@ -31,6 +31,8 @@ public static class Narrator
 
         // Para la frase anterior, así nunca hablan dos voces a la vez
         voice.Stop();
+        // Volumen elegido en Opciones
+        voice.volume = GameSettings.VoiceVolume;
         voice.clip = clip;
         voice.Play();
     }

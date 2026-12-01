@@ -241,7 +241,7 @@ MonoBehaviour:
   m_CaretWidth: 1
   m_ReadOnly: 0
   m_RichText: 1
-  m_GlobalFontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
+  m_GlobalFontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
   m_OnFocusSelectAll: 1
   m_ResetOnDeActivation: 1
   m_KeepTextSelectionVisible: 0
@@ -349,8 +349,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Puntos totales: 0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: a8886add9722c144da5aa4a9feee4f96, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b44b8a8f9933678478bca303ea17546f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -380,7 +380,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -459,6 +459,7 @@ GameObject:
   - component: {fileID: 294013217}
   - component: {fileID: 294013216}
   - component: {fileID: 294013219}
+  - component: {fileID: 294013220}
   m_Layer: 0
   m_Name: MenuButtonWin
   m_TagString: Untagged
@@ -593,6 +594,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeakOnHover
   clipName: menu
+--- !u!114 &294013220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294013214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0c79e2998648346bd66edc24d50dca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonFocus
+  focusScale: 1.08
+  borderColor: {r: 1, g: 0.88, b: 0.2, a: 1}
+  borderWidth: 6
 --- !u!1 &320446211
 GameObject:
   m_ObjectHideFlags: 0
@@ -959,7 +975,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 294013214}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &642585099
@@ -1017,8 +1033,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: MEJORES PUNTUACIONES
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: a8886add9722c144da5aa4a9feee4f96, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b44b8a8f9933678478bca303ea17546f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1048,7 +1064,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1294,8 +1310,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Tu nombre...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: -5787892819227996, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: -6914279961995968092, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1472,8 +1488,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xA1Nuevo r\xE9cord! Escribe tu nombre:"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: a8886add9722c144da5aa4a9feee4f96, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b44b8a8f9933678478bca303ea17546f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1503,7 +1519,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1609,8 +1625,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xA1Felicidades! \xA1Has ganado!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: a8886add9722c144da5aa4a9feee4f96, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b44b8a8f9933678478bca303ea17546f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1640,7 +1656,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1746,8 +1762,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Men\xFA"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: a8886add9722c144da5aa4a9feee4f96, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b44b8a8f9933678478bca303ea17546f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1777,7 +1793,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -2151,8 +2167,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u200B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: -5787892819227996, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: -6914279961995968092, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2261,6 +2277,7 @@ GameObject:
   - component: {fileID: 1968042211}
   - component: {fileID: 1968042210}
   - component: {fileID: 1968042213}
+  - component: {fileID: 1968042214}
   m_Layer: 0
   m_Name: SaveButton
   m_TagString: Untagged
@@ -2395,6 +2412,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeakOnHover
   clipName: guardar
+--- !u!114 &1968042214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968042208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0c79e2998648346bd66edc24d50dca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonFocus
+  focusScale: 1.08
+  borderColor: {r: 1, g: 0.88, b: 0.2, a: 1}
+  borderWidth: 6
 --- !u!1 &2047519618
 GameObject:
   m_ObjectHideFlags: 0
@@ -2454,8 +2486,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Guardar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
-  m_sharedMaterial: {fileID: -5787892819227996, guid: d6db46478666f5b42b0754614d8f8899, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
+  m_sharedMaterial: {fileID: -6914279961995968092, guid: eebfe1d4333603e4d9bf6e101a598ff6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2485,7 +2517,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535

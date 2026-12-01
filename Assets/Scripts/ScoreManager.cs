@@ -51,11 +51,6 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    public void AddPoints(int points)
-    {
-        GameSession.AddPoints(points);
-    }
-
     public void ShowMessage(string text, float seconds)
     {
         if (messageText == null) return;

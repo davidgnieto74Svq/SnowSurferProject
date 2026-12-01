@@ -1,7 +1,10 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
-// Controla al jugador: girar en el aire, ir más rápido (tecla W o turbo), saltar y pausa.
+// Controla al jugador: girar en el aire, ir más rápido (tecla W o turbo), saltar y pausa
+// (Escape, el botón Start del mando o el botón PAUSA de la pantalla).
 // Da puntos por cada vuelta completa en el aire, y más si se encadenan en el mismo salto
 // (vuelta +100, doble vuelta +200, triple vuelta +300...).
 // Ayudas para niños pequeños: si no se pulsa girar, se endereza solo antes de aterrizar,
@@ -65,7 +68,8 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f;
+        // Velocidad normal, o más lenta con la opción "Juego lento"
+        Time.timeScale = GameSettings.GameSpeed;
         ShowSelectedCharacter();
 
         moveAction = InputSystem.actions.FindAction("Move");
@@ -81,7 +85,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        bool pausePressed = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            || (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
+        if (pausePressed)
         {
             TogglePause();
         }
@@ -191,7 +197,7 @@ public class PlayerController : MonoBehaviour
     private void GiveFlipPoints()
     {
         int points = pointsPerFlip * flipsThisJump;
-        scoreManager.AddPoints(points);
+        GameSession.AddPoints(points);
 
         string text = "¡Vuelta!";
         if (flipsThisJump == 2) text = "¡Doble vuelta!";
@@ -226,11 +232,23 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void TogglePause()
+    // También lo llaman los botones PAUSA y SEGUIR de la pantalla
+    public void TogglePause()
     {
+        // Después de chocar ya no se puede pausar (el nivel va a empezar otra vez)
+        if (HasCrashed()) return;
+
         isPaused = !isPaused;
         pauseMenuPanel.SetActive(isPaused);
-        Time.timeScale = isPaused ? 0f : 1f;
+        Time.timeScale = isPaused ? 0f : GameSettings.GameSpeed;
+        Narrator.Say(isPaused ? "pausa" : "seguir");
+
+        // En la pausa queda elegido el primer botón (SEGUIR): así se puede usar con teclado o mando
+        if (isPaused && EventSystem.current != null)
+        {
+            Button firstButton = pauseMenuPanel.GetComponentInChildren<Button>();
+            if (firstButton != null) EventSystem.current.SetSelectedGameObject(firstButton.gameObject);
+        }
     }
 
     // ---------- Ayuda para aterrizar ----------

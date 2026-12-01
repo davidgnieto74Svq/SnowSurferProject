@@ -52,4 +52,9 @@ public class MenuManager : MonoBehaviour
     {
         SceneManager.LoadScene("Credit");
     }
+
+    public void GoToOptions()
+    {
+        SceneManager.LoadScene("Options");
+    }
 }
