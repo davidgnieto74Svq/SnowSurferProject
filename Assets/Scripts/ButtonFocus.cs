@@ -32,11 +32,22 @@ public class ButtonFocus : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoi
 
     public void OnSelect(BaseEventData eventData) => ShowFocus(true);
     public void OnDeselect(BaseEventData eventData) => ShowFocus(false);
-    public void OnPointerEnter(PointerEventData eventData) => ShowFocus(true);
+
+    // Si ya hay otro botón elegido, al pasar el ratón la elección pasa a este:
+    // así nunca hay dos resaltados a la vez. Si no lo hay (jugando, o escribiendo el nombre)
+    // solo se resalta, para que el teclado o el mando no lo pulsen sin querer.
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+        bool otherButton = selected != null && selected.GetComponent<ButtonFocus>() != null;
+
+        if (otherButton) EventSystem.current.SetSelectedGameObject(gameObject);
+        else ShowFocus(true);
+    }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        // Si el teclado lo tiene elegido, se queda marcado aunque se vaya el ratón
+        // El elegido se queda marcado aunque se vaya el ratón
         bool selected = EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject;
         ShowFocus(selected);
     }

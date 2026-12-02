@@ -1,15 +1,13 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 // Botones grandes en la pantalla para jugar en tablet o móvil (girar, saltar, ir rápido).
 // Cada botón lleva un "On Screen Button" que hace como si se pulsara una tecla,
 // así el jugador funciona igual que con el teclado.
-// Solo se enseñan si el aparato tiene pantalla táctil.
+// Solo se enseñan en móvil o tablet (también en el navegador del móvil), nunca en PC.
 public class TouchControls : MonoBehaviour
 {
     void Start()
     {
-        bool hasTouch = Touchscreen.current != null || Application.isMobilePlatform;
-        gameObject.SetActive(hasTouch);
+        gameObject.SetActive(Application.isMobilePlatform);
     }
 }
